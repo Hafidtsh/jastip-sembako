@@ -24,7 +24,7 @@
         <p v-if="cart.isEmpty" class="empty-state mono">— Keranjang kosong —</p>
 
         <div v-for="(item, index) in cart.items" :key="item.name" class="cart-item">
-          <img :src="item.img || '/images/logo.png'" :alt="item.name" />
+          <img :src="item.img || `${base}images/logo.png`" :alt="item.name" />
           <div class="info">
             <strong>{{ item.name }}</strong>
             <p>{{ item.desc }}</p>
@@ -64,6 +64,7 @@ import { ref, watch } from 'vue'
 import { useCartStore } from '@/stores/cart'
 
 const cart = useCartStore()
+const base = import.meta.env.BASE_URL
 defineEmits(['checkout'])
 
 const isOpen = ref(false)

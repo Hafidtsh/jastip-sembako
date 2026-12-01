@@ -18,7 +18,9 @@
           <img :src="produk.img" :alt="produk.name" loading="lazy" />
         </div>
         <div class="produk-body">
-          <h3>{{ produk.label }}<br /><span>{{ produk.weight }}</span></h3>
+          <h3>
+            {{ produk.label }}<br /><span>{{ produk.weight }}</span>
+          </h3>
           <div class="produk-meta mono">ISI ULANG</div>
           <div class="produk-price">{{ formatRupiah(produk.price) }}</div>
           <button
@@ -39,6 +41,8 @@ import { useCartStore } from '@/stores/cart'
 
 const cart = useCartStore()
 
+const base = import.meta.env.BASE_URL
+
 const produkList = [
   {
     name: 'Gas Melon 3kg (Isi Ulang)',
@@ -47,7 +51,7 @@ const produkList = [
     badge: 'SUBSIDI',
     price: 22000,
     desc: 'LPG 3kg bersubsidi',
-    img: '/images/tabung3kg.jpg',
+    img: `${base}images/tabung3kg.jpg`,
     featured: false,
   },
   {
@@ -57,7 +61,7 @@ const produkList = [
     badge: 'NON-SUBSIDI',
     price: 115000,
     desc: 'LPG 5.5kg non-subsidi',
-    img: '/images/tabung5kg.jpg',
+    img: `${base}images/tabung5kg.jpg`,
     featured: true,
   },
   {
@@ -67,7 +71,7 @@ const produkList = [
     badge: 'NON-SUBSIDI',
     price: 235000,
     desc: 'LPG 12kg non-subsidi',
-    img: '/images/tabung12kg.jpg',
+    img: `${base}images/tabung12kg.jpg`,
     featured: false,
   },
 ]
@@ -87,7 +91,9 @@ function handleAdd(produk) {
 </script>
 
 <style scoped>
-.section-produk { border-bottom: 1px solid var(--border); }
+.section-produk {
+  border-bottom: 1px solid var(--border);
+}
 
 .section-header {
   display: flex;
@@ -96,7 +102,11 @@ function handleAdd(produk) {
   padding: 48px 24px 32px;
   border-bottom: 1px solid var(--border);
 }
-.section-num { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+.section-num {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
 .section-header h2 {
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 700;
@@ -117,17 +127,27 @@ function handleAdd(produk) {
   transition: background 0.25s;
   outline: none;
 }
-.produk-card:last-child { border-right: none; }
+.produk-card:last-child {
+  border-right: none;
+}
 .produk-card:hover,
-.produk-card:focus-visible { background: var(--bg2); }
-.produk-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.produk-card.featured { background: var(--bg2); }
+.produk-card:focus-visible {
+  background: var(--bg2);
+}
+.produk-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.produk-card.featured {
+  background: var(--bg2);
+}
 .produk-card.featured::before {
   content: 'POPULER';
   position: absolute;
-  top: 0; right: 0;
+  top: 0;
+  right: 0;
   background: var(--accent);
-  color: #0B0D10;
+  color: #0b0d10;
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
@@ -152,12 +172,15 @@ function handleAdd(produk) {
   background: var(--bg3);
 }
 .produk-img-wrap img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
 }
-.produk-card:hover .produk-img-wrap img { transform: scale(1.04); }
+.produk-card:hover .produk-img-wrap img {
+  transform: scale(1.04);
+}
 
 .produk-body h3 {
   font-size: 18px;
@@ -197,19 +220,30 @@ function handleAdd(produk) {
   border-radius: 4px;
   cursor: pointer;
   letter-spacing: 0.04em;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
 }
 .btn-add:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #0B0D10;
+  color: #0b0d10;
   transform: translateY(-1px);
 }
-.btn-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 @media (max-width: 900px) {
-  .produk-grid { grid-template-columns: 1fr 1fr; }
-  .produk-card:nth-child(2) { border-right: none; }
+  .produk-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .produk-card:nth-child(2) {
+    border-right: none;
+  }
   .produk-card:nth-child(3) {
     grid-column: 1 / -1;
     border-right: none;
@@ -218,7 +252,9 @@ function handleAdd(produk) {
 }
 
 @media (max-width: 600px) {
-  .produk-grid { grid-template-columns: 1fr; }
+  .produk-grid {
+    grid-template-columns: 1fr;
+  }
   .produk-card,
   .produk-card:nth-child(2),
   .produk-card:nth-child(3) {
@@ -226,7 +262,11 @@ function handleAdd(produk) {
     border-bottom: 1px solid var(--border);
     grid-column: auto;
   }
-  .produk-card:last-child { border-bottom: none; }
-  .section-header { padding: 32px 16px 20px; }
+  .produk-card:last-child {
+    border-bottom: none;
+  }
+  .section-header {
+    padding: 32px 16px 20px;
+  }
 }
 </style>
