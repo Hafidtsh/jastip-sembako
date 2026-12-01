@@ -7,6 +7,7 @@
   <RulesSection />
   <FooterSection />
   <FloatingCart @checkout="handleCheckout" />
+  <ToastNotif ref="toastRef" />
 </template>
 
 <script setup>
@@ -21,12 +22,13 @@ import OrderForm from '@/components/OrderForm.vue'
 import RulesSection from '@/components/RulesSection.vue'
 import FooterSection from '@/components/FooterSection.vue'
 import FloatingCart from '@/components/FloatingCart.vue'
+import ToastNotif from '@/components/ToastNotif.vue'
 
 const cart = useCartStore()
 const orderFormRef = ref(null)
+const toastRef = ref(null)
 
 function handleCheckout() {
-  // validasi form dulu
   const valid = orderFormRef.value?.validate()
   if (!valid) {
     document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -34,7 +36,11 @@ function handleCheckout() {
   }
 
   if (cart.isEmpty) {
-    alert('⚠️ Keranjang masih kosong, tambahkan produk dulu!')
+    toastRef.value?.show({
+      type: 'error',
+      title: 'Keranjang Kosong',
+      message: 'Tambahkan produk dulu sebelum memesan.',
+    })
     return
   }
 
@@ -59,7 +65,12 @@ function handleCheckout() {
 
   window.open('https://wa.me/62895394023138?text=' + text)
 
-  // kosongkan cart setelah order
   cart.clearCart()
+
+  toastRef.value?.show({
+    type: 'success',
+    title: 'Pesanan Dikirim! 🎉',
+    message: `Terima kasih ${nama}, pesanan kamu sudah diteruskan via WhatsApp.`,
+  })
 }
 </script>
